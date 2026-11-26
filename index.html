@@ -375,12 +375,12 @@ const DATA = {
   brand: "kazolroy",
   handle: "@kazolroy",
   role: "Junior Full Stack Developer",
-  tagline: "Fresh skills. Real projects. Ready to ship.",
+  tagline: "React · Next.js · Node.js · MongoDB · Ready to ship.",
   photo: "photo.jpg",   /* put your photo next to index.html with this exact name */
   resumeUrl: "resume.pdf", /* put your resume next to index.html with this exact name, or paste a Google Drive link */
-  intro: "I am a junior full stack developer who builds web applications with React, Next.js, Node.js and MongoDB. I am looking for a full stack role where I can learn from a team, ship real features and grow fast.",
+  intro: "I am a CSE graduate and junior full stack developer who builds complete web applications with Next.js, Node.js and MongoDB. I have shipped three full stack projects featuring auth, payments and role-based dashboards, and I am looking for a team where I can learn fast and contribute from day one.",
   status: ["Junior developer", "Open to new roles"],
-  note: "Make it work, make it clear, then make it fast.",
+  note: "Ship something real. Learn from it. Repeat.",
   socials: [
     { label: "GitHub", href: "https://github.com/kazolroy", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/kazol-roy-a33113325/", icon: "linkedin" }
@@ -400,10 +400,10 @@ const DATA = {
     ["open to", "Junior full stack roles"]
   ],
   skills: [
-    { group: "Frontend", items: [["HTML5", 4], ["CSS3", 4], ["JavaScript (ES6+)", 4], ["React.js", 4], ["Next.js", 3], ["Tailwind CSS", 4]] },
-    { group: "Backend", items: [["Node.js", 3], ["Express.js", 3], ["REST API", 4]] },
+    { group: "Frontend", items: [["HTML5", 4], ["CSS3", 4], ["JavaScript (ES6+)", 4], ["TypeScript", 3], ["React.js", 4], ["Next.js", 4], ["Tailwind CSS", 4]] },
+    { group: "Backend", items: [["Node.js", 3], ["Express.js", 3], ["REST API", 4], ["Better Auth", 3], ["JWT", 3]] },
     { group: "Database", items: [["MongoDB", 3], ["MongoDB Atlas", 3]] },
-    { group: "Tools", items: [["Git", 4], ["GitHub", 4], ["VS Code", 5], ["npm", 4], ["Vite", 4], ["Postman", 4], ["Firebase", 3], ["Vercel", 4]] }
+    { group: "Tools", items: [["Git", 4], ["GitHub", 4], ["VS Code", 5], ["npm", 4], ["Vite", 4], ["Postman", 4], ["Stripe", 3], ["Firebase", 3], ["Vercel", 4]] }
   ],
   also: ["C", "C++", "Java", "Python"],
   education: [
@@ -459,7 +459,7 @@ const DATA = {
       ]
     },
     {
-      id: "fixmate", name: "FixMate", kind: "care", subtitle: "Home Appliance Repair Platform",
+      id: "fixmate", name: "FixMate", kind: "task", subtitle: "Home Appliance Repair Platform",
       short: "A full stack repair service marketplace where customers book verified technicians for smartphones, laptops, ACs and more, and pay with Stripe only after the job is completed.",
       points: ["Three role dashboards: Customer, Technician and Admin", "Pay-after-service with Stripe Checkout and webhook verification", "Job status pipeline from Requested to Completed with a visual step tracker"],
       tagline: "Customers book repairs. Technicians manage jobs. Admins keep everything running.",
@@ -467,6 +467,7 @@ const DATA = {
       description: "FixMate is a full stack home appliance repair platform. Customers browse verified technicians for smartphones, laptops, ACs, refrigerators, TVs and washing machines, send repair requests and follow every job step by step. Payment with Stripe happens only after the job is completed. Technicians list their services, toggle availability and manage incoming requests with a final amount modal. Admins approve service listings, manage users across all roles and monitor platform revenue. The client is built with Next.js 15, TypeScript and Tailwind CSS, using Better Auth with MongoDB for authentication and a shared JWT for Express API calls, deployed on Vercel.",
       live: "https://fixmate-client-chi.vercel.app",
       github: "https://github.com/kazolroy/fixmate-client",
+      githubServer: "https://github.com/kazolroy/fixmate-server",
       challenges: [
         "Authentication bridge. Better Auth handles sessions on the Next.js side, but the Express server needs to know who is calling. I created a Next.js API route that signs a short-lived JWT from the active Better Auth session. Every dashboard fetch gets that token and the Express middleware verifies it.",
         "Role enforcement. Nobody should sign up as admin, and users must not change their own role through the update-user endpoint. I added a databaseHooks before-create rule to cap the role at technician or customer, and a before-update rule that strips the role field entirely.",
@@ -485,7 +486,7 @@ const DATA = {
       short: "Shows daily market prices of rice, lentils, oil, vegetables, fish, meat, eggs, milk and spices, with price rise and fall trends.",
       points: ["Price up and down trend with percentage", "Top 6 increases and decreases listed separately", "Category filter with low to high sorting"],
       tagline: "Check today's bazar prices and see what got cheaper or costlier.",
-      stack: ["Next.js (App Router)", "Tailwind CSS", "DaisyUI", "BetterAuth", "MongoDB", "react-hot-toast"],
+      stack: ["Next.js (App Router)", "Tailwind CSS", "DaisyUI", "Better Auth", "MongoDB", "react-hot-toast"],
       description: "BazarDor (বাজার দর) shows daily market prices for rice, lentils, oil, vegetables, fish, meat, eggs, milk and spices. Each item shows whether its price went up or down with a percentage, and the top six increases and decreases are listed separately. Product detail pages are open to logged in users only. It is built with the Next.js App Router, Tailwind CSS and DaisyUI, with BetterAuth for login and MongoDB for data.",
       live: "https://b14-a7-bazar-dor-792d.vercel.app/",
       github: "https://github.com/kazolroy/B14-A7-Bazar-Dor",
@@ -676,6 +677,7 @@ function renderProject(p) {
         <div class="card"><h3>Links</h3><div class="link-stack">
           <a class="btn" href="${p.live}" target="_blank" rel="noopener">${icon('external')} Live project</a>
           <a class="btn ghost" href="${p.github}" target="_blank" rel="noopener">${icon('github')} Client code on GitHub</a>
+          ${p.githubServer ? `<a class="btn ghost" href="${p.githubServer}" target="_blank" rel="noopener">${icon('github')} Server code on GitHub</a>` : ''}
         </div></div>
       </aside>
     </div>
