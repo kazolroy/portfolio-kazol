@@ -459,6 +459,28 @@ const DATA = {
       ]
     },
     {
+      id: "fixmate", name: "FixMate", kind: "care", subtitle: "Home Appliance Repair Platform",
+      short: "A full stack repair service marketplace where customers book verified technicians for smartphones, laptops, ACs and more, and pay with Stripe only after the job is completed.",
+      points: ["Three role dashboards: Customer, Technician and Admin", "Pay-after-service with Stripe Checkout and webhook verification", "Job status pipeline from Requested to Completed with a visual step tracker"],
+      tagline: "Customers book repairs. Technicians manage jobs. Admins keep everything running.",
+      stack: ["Next.js 15", "TypeScript", "Tailwind CSS", "Better Auth", "MongoDB Atlas", "Express.js", "Stripe", "ImgBB", "Vercel"],
+      description: "FixMate is a full stack home appliance repair platform. Customers browse verified technicians for smartphones, laptops, ACs, refrigerators, TVs and washing machines, send repair requests and follow every job step by step. Payment with Stripe happens only after the job is completed. Technicians list their services, toggle availability and manage incoming requests with a final amount modal. Admins approve service listings, manage users across all roles and monitor platform revenue. The client is built with Next.js 15, TypeScript and Tailwind CSS, using Better Auth with MongoDB for authentication and a shared JWT for Express API calls, deployed on Vercel.",
+      live: "https://fixmate-client-chi.vercel.app",
+      github: "https://github.com/kazolroy/fixmate-client",
+      challenges: [
+        "Authentication bridge. Better Auth handles sessions on the Next.js side, but the Express server needs to know who is calling. I created a Next.js API route that signs a short-lived JWT from the active Better Auth session. Every dashboard fetch gets that token and the Express middleware verifies it.",
+        "Role enforcement. Nobody should sign up as admin, and users must not change their own role through the update-user endpoint. I added a databaseHooks before-create rule to cap the role at technician or customer, and a before-update rule that strips the role field entirely.",
+        "Pay-after-service. Stripe Checkout needed to fire only once per booking. I verified payments on the success page and by webhook, and used an idempotent upsert in MongoDB so a double webhook never creates a duplicate payment record.",
+        "Session race condition. After sign-up, redirecting straight to the dashboard server component caused a 500 because the cookie had not propagated yet. I fixed this by redirecting to the sign-in page after registration instead."
+      ],
+      future: [
+        "Add real-time notifications with Socket.io when a booking status changes.",
+        "Add a review and rating system for technicians.",
+        "Add Google OAuth login.",
+        "Add PDF invoice download after payment."
+      ]
+    },
+    {
       id: "bazardor", name: "BazarDor", kind: "price", subtitle: "Daily Market Price Tracker",
       short: "Shows daily market prices of rice, lentils, oil, vegetables, fish, meat, eggs, milk and spices, with price rise and fall trends.",
       points: ["Price up and down trend with percentage", "Top 6 increases and decreases listed separately", "Category filter with low to high sorting"],
