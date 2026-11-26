@@ -136,18 +136,23 @@ section{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
 
 /* Skills */
 .tabs{display:flex; flex-wrap:wrap; gap:6px; margin-top:34px; border-bottom:1px solid var(--line)}
-.tab{background:none; border:0; border-bottom:2px solid transparent; padding:12px 18px; margin-bottom:-1px; color:var(--muted); font:600 .95rem var(--font-body); cursor:pointer; text-transform:lowercase}
+.tab{background:none; border:0; border-bottom:2px solid transparent; padding:12px 18px; margin-bottom:-1px; color:var(--muted); font:600 .95rem var(--font-body); cursor:pointer; text-transform:lowercase; transition:color .15s ease, border-color .15s ease}
 .tab:hover{color:var(--ink)}
 .tab[aria-pressed="true"]{color:var(--accent); border-bottom-color:var(--accent)}
-.sgroup{margin-top:34px}
-.sgroup h3{font-family:var(--font-display); font-size:1.05rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--ink)}
-.pills{display:flex; flex-wrap:wrap; gap:12px; margin-top:16px}
-.pill{display:inline-flex; align-items:center; gap:14px; padding:12px 18px; border-radius:999px; border:1px solid var(--line); background:var(--surface); font-weight:600}
+.skills-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; margin-top:28px}
+.sgroup{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px 24px; transition:border-color .2s ease}
+.sgroup:hover{border-color:rgba(34,211,183,.35)}
+.sgroup-head{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:14px; border-bottom:1px dashed var(--line)}
+.sgroup h3{font-family:var(--font-display); font-size:1rem; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--accent)}
+.sgroup-count{font-family:var(--font-mono); font-size:.78rem; color:var(--muted)}
+.pills{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+.pill{display:inline-flex; align-items:center; gap:12px; padding:9px 14px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); font-size:.92rem; font-weight:500; transition:border-color .15s ease, transform .15s ease}
+.pill:hover{border-color:rgba(34,211,183,.5); transform:translateY(-1px)}
 .dots{display:inline-flex; gap:4px}
-.dots i{width:7px; height:7px; border-radius:50%; background:var(--line)}
-.dots i.on{background:var(--accent)}
-.legend{margin-top:30px; font-family:var(--font-mono); font-size:.82rem; color:var(--muted)}
-.also{margin-top:30px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-family:var(--font-mono); font-size:.85rem; color:var(--muted)}
+.dots i{width:6px; height:6px; border-radius:50%; background:var(--line)}
+.dots i.on{background:var(--accent); box-shadow:0 0 6px rgba(34,211,183,.45)}
+.legend{margin-top:24px; font-family:var(--font-mono); font-size:.82rem; color:var(--muted)}
+.also{margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-family:var(--font-mono); font-size:.85rem; color:var(--muted)}
 
 /* Timeline */
 .tl{display:grid; gap:30px; margin-top:34px}
@@ -167,9 +172,10 @@ section{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
 .proj-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:24px; margin-top:34px}
 .proj{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; min-width:0; transition:border-color .2s ease}
 .proj:hover{border-color:rgba(34,211,183,.55)}
-.proj-img{position:relative; display:block}
-.proj-img img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover}
-.proj-img::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 15%,rgba(10,15,23,.97) 85%)}
+.proj-img{position:relative; display:block; overflow:hidden}
+.proj-img img{display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top center; transition:transform .35s ease}
+.proj:hover .proj-img img{transform:scale(1.03)}
+.proj-img::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 25%,rgba(10,15,23,.95) 92%)}
 .proj-cap{position:absolute; left:18px; right:18px; bottom:14px; z-index:2}
 .proj-cap h3{font-size:1.35rem; font-weight:700}
 .proj-cap span{font-family:var(--font-mono); font-size:.78rem; color:var(--accent)}
@@ -299,7 +305,7 @@ section{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
         <h2>My tech stack</h2>
         <p class="sec-sub">The tools I reach for most often, grouped by where they sit in a project.</p>
         <div class="tabs" id="tabs" role="group" aria-label="Filter skills"></div>
-        <div id="skill-groups"></div>
+        <div id="skill-groups" class="skills-grid"></div>
         <p class="legend">Dots show confidence. 3 is comfortable, 5 is daily use.</p>
         <div class="also" id="also"></div>
       </div>
@@ -437,7 +443,7 @@ const DATA = {
   },
   projects: [
     {
-      id: "studiospace", name: "StudioSpace", kind: "care", subtitle: "Studio Booking Platform",
+      id: "studiospace", name: "StudioSpace", kind: "care", image: "images/studiospace.png", subtitle: "Studio Booking Platform",
       short: "A booking platform where creators reserve photo studios, sound stages, podcast lounges and music suites by the hour, and hosts list and manage their own spaces.",
       points: ["Hourly booking with double booking protection", "Firebase login with verified API requests", "Hosts can list spaces and manage bookings"],
       tagline: "Creators book studio space by the hour. Hosts list their space and manage bookings.",
@@ -459,7 +465,7 @@ const DATA = {
       ]
     },
     {
-      id: "fixmate", name: "FixMate", kind: "task", subtitle: "Home Appliance Repair Platform",
+      id: "fixmate", name: "FixMate", kind: "task", image: "images/fixmate.png", subtitle: "Home Appliance Repair Platform",
       short: "A full stack repair service marketplace where customers book verified technicians for smartphones, laptops, ACs and more, and pay with Stripe only after the job is completed.",
       points: ["Three role dashboards: Customer, Technician and Admin", "Pay-after-service with Stripe Checkout and webhook verification", "Job status pipeline from Requested to Completed with a visual step tracker"],
       tagline: "Customers book repairs. Technicians manage jobs. Admins keep everything running.",
@@ -482,7 +488,7 @@ const DATA = {
       ]
     },
     {
-      id: "bazardor", name: "BazarDor", kind: "price", subtitle: "Daily Market Price Tracker",
+      id: "bazardor", name: "BazarDor", kind: "price", image: "images/bazardor.png", subtitle: "Daily Market Price Tracker",
       short: "Shows daily market prices of rice, lentils, oil, vegetables, fish, meat, eggs, milk and spices, with price rise and fall trends.",
       points: ["Price up and down trend with percentage", "Top 6 increases and decreases listed separately", "Category filter with low to high sorting"],
       tagline: "Check today's bazar prices and see what got cheaper or costlier.",
@@ -585,7 +591,7 @@ function renderSkills() {
   $('tabs').innerHTML = tabs.map(t => `<button type="button" class="tab" data-tab="${t}" aria-pressed="${t === skillFilter}">${t}</button>`).join('');
   const groups = DATA.skills.filter(g => skillFilter === 'all' || g.group.toLowerCase() === skillFilter);
   $('skill-groups').innerHTML = groups.map(g => `
-    <div class="sgroup"><h3>${g.group}</h3><div class="pills">
+    <div class="sgroup"><div class="sgroup-head"><h3>${g.group}</h3><span class="sgroup-count">${g.items.length} tools</span></div><div class="pills">
       ${g.items.map(i => `<span class="pill">${i[0]}<span class="dots" role="img" aria-label="${i[0]}, level ${i[1]} of 5">${[1, 2, 3, 4, 5].map(n => `<i class="${n <= i[1] ? 'on' : ''}"></i>`).join('')}</span></span>`).join('')}
     </div></div>`).join('');
 }
@@ -630,7 +636,7 @@ function renderHome() {
 
   $('proj-grid').innerHTML = DATA.projects.map(p => `
     <article class="proj">
-      <a class="proj-img" href="#project-${p.id}" tabindex="-1" aria-hidden="true"><img src="${mock(p.kind)}" alt="" loading="lazy">
+      <a class="proj-img" href="#project-${p.id}" tabindex="-1" aria-hidden="true"><img src="${p.image || mock(p.kind)}" alt="" loading="lazy">
         <div class="proj-cap"><h3>${p.name}</h3><span>${p.subtitle}</span></div></a>
       <div class="proj-body">
         <p>${p.short}</p>
@@ -665,7 +671,7 @@ function renderProject(p) {
   $('project-content').innerHTML = `
     <a class="back" href="#projects">${icon('back')} cd ../projects</a>
     <div class="detail-head"><h1>${p.name}</h1><div class="sub">${p.subtitle}</div><p>${p.tagline}</p></div>
-    <div class="detail-img"><img src="${mock(p.kind)}" alt="${p.name} interface preview"></div>
+    <div class="detail-img"><img src="${p.image || mock(p.kind)}" alt="${p.name} interface preview"></div>
     <div class="detail-grid">
       <div class="detail-main">
         <section><h2>About the project</h2><p>${p.description}</p></section>
